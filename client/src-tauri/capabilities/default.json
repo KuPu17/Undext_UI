@@ -1,0 +1,30 @@
+{
+  "$schema": "https://schema.tauri.app/schema/capability.json",
+  "identifier": "default",
+  "description": "Permissions for the context-layer overlay window",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:app:allow-app-hide",
+    "core:app:allow-app-show",
+    "core:window:allow-show",
+    "core:window:allow-hide",
+    "core:window:allow-set-focus",
+    "core:window:allow-set-ignore-cursor-events",
+    "core:window:allow-set-cursor-icon",
+    "core:window:allow-set-size",
+    "core:window:allow-set-position",
+    "core:window:allow-primary-monitor",
+    "global-shortcut:allow-register",
+    "global-shortcut:allow-unregister",
+    "global-shortcut:allow-is-registered",
+    "fs:allow-read-text-file",
+    "fs:allow-read-file",
+    "fs:allow-write-text-file",
+    "fs:allow-write-file",
+    "fs:allow-mkdir",
+    "fs:allow-read-dir",
+    "fs:allow-exists",
+    "shell:allow-open"
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "undext/v1/ws-events",
+  "title": "UNDEXT WebSocket Events",
+  "description": "Client ↔ orchestrator message protocol (v1)",
+  "oneOf": [
+    { "$ref": "#/$defs/clientToServer" },
+    { "$ref": "#/$defs/serverToClient" }
+  ],
+  "$defs": {
+    "clientToServer": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["type", "session_id"],
+          "properties": {
+            "type": { "const": "session.start" },
+            "session_id": { "type": "string" },
+            "target_app": { "type": "string", "default": "chatgpt" },
+            "locale": { "type": "string", "default": "en" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": { "enum": ["session.end", "session.abandon"] }
+          }
+        }
+      ]
+    },
+    "serverToClient": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["type", "text"],
+          "properties": {
+            "type": { "enum": ["transcript.partial", "transcript.commit"] },
+            "text": { "type": "string" },
+            "timestamp": { "type": "string", "format": "date-time" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "items"],
+          "properties": {
+            "type": { "const": "suggestion.show" },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["id", "text"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "text": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "text"],
+          "properties": {
+            "type": { "const": "session.final_prompt" },
+            "text": { "type": "string" },
+            "format": { "type": "string", "default": "markdown" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "message"],
+          "properties": {
+            "type": { "const": "error" },
+            "message": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": { "const": "session.closed" },
+            "reason": { "type": "string" }
+          }
+        }
+      ]
+    }
+  }
+}

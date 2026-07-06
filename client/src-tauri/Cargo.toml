@@ -1,0 +1,43 @@
+[package]
+name = "undext-client"
+version = "0.1.0"
+description = "A Tauri App"
+authors = ["you"]
+edition = "2021"
+rust-version = "1.77.2"
+
+[lib]
+name = "undext_ui2_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri          = { version = "2", features = ["tray-icon"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-fs              = "2"
+tauri-plugin-shell           = "2"
+
+serde       = { version = "1",    features = ["derive"] }
+serde_json  = "1"
+chrono      = { version = "0.4",  features = ["serde"] }
+uuid        = { version = "1",    features = ["v4"] }
+tokio       = { version = "1",    features = ["full"] }
+
+# Cross-platform screen capture
+xcap   = "0.0.14"
+# Image manipulation (crop for selection capture)
+image  = "0.25"
+
+# Cross-platform audio capture → saved as .wav chunks
+cpal  = "0.15"
+hound = "3.5"
+
+# Global keyboard listener (keydown + keyup, passive — does NOT consume events)
+# macOS: user must grant Accessibility permission in System Preferences
+# Windows: works out of the box
+rdev = "0.5"
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]

@@ -1,0 +1,13 @@
+services:
+  stt-whisper:
+    build:
+      context: ./services/stt-whisper
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8000"
+    environment:
+      - WHISPER_DEVICE=cpu
+    restart: unless-stopped
+
+  # Run orchestrator on host for easier dev:
+  #   cd orchestrator && pip install -r requirements.txt && python server.py

@@ -1,0 +1,21 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+
+# Node / Tauri
+node_modules/
+dist/
+**/target/
+
+# Runtime output
+**/output/
+*.wav
+*.webm
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+*.log

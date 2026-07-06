@@ -1,0 +1,6 @@
+{
+  "orchestrator_url": "ws://127.0.0.1:8000/ws/session",
+  "stt_url": "ws://127.0.0.1:8001/ws/stream",
+  "target_app": "chatgpt",
+  "llm_stub": true
+}
